@@ -7,7 +7,7 @@ from dataclasses import InitVar, dataclass
 from datetime import date, datetime, time, timedelta, timezone
 from typing import Any, Dict, List, Mapping, Union
 
-import dpath.util
+import dpath
 import requests
 
 from airbyte_cdk.sources.declarative.decoders.decoder import Decoder
@@ -90,9 +90,9 @@ class CustomExtractor(RecordExtractor):
         else:
             path = [path.eval(self.config) for path in self.field_path]
             if "*" in path:
-                extracted = dpath.util.values(response_body, path)
+                extracted = dpath.values(next(response_body), path)
             else:
-                extracted = dpath.util.get(response_body, path, default=[])
+                extracted = dpath.get(next(response_body), path, default=[])
 
         ParseDates.convert_dates(extracted)
 
